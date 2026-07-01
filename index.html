@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+  CHANGE HERE:
+  This is the browser tab title.
+  -->
+  <title>P Talent Pool Journey - Interactive Presentation</title>
+
+  <style>
+    /*
+    =====================================================
+    DESIGN SECTION
+    =====================================================
+    CHANGE HERE:
+    These are the main colors of the website.
+    Replace these with your own brand colors if needed.
+    */
+
+    :root {
+      --dark: #09071a;
+      --purple: #6f3cff;
+      --light-purple: #b169ff;
+      --lime: #cfde3a;
+      --text: #ffffff;
+      --muted: #a7abc2;
+      --soft: #dee1ec;
+      --cyan: #00cccc;
+      --yellow: #fff91f;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(111, 60, 255, 0.60), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(177, 105, 255, 0.35), transparent 35%),
+        linear-gradient(135deg, var(--dark), #171035);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      background: rgba(9, 7, 26, 0.78);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      font-weight: bold;
+      color: var(--lime);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    /*
+    CHANGE HERE:
+    These are the slide navigation buttons on the left.
+    */
+    .nav-button {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      margin: 7px 0;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--soft);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .nav-button:hover,
+    .nav-button.active {
+      background: rgba(177, 105, 255, 0.18);
+      border-color: rgba(207, 222, 58, 0.35);
+      color: var(--text);
+    }
+
+    .main {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /*
+    CHANGE HERE:
+    This controls each slide.
+    */
+    .slide {
+      display: none;
+      height: 100vh;
+      padding: 52px 68px 90px;
+      overflow-y: auto;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 68px;
+      line-height: 0.95;
+      margin: 0 0 16px;
+      color: var(--lime);
+    }
+
+    h2 {
+      font-size: 42px;
+      margin: 0 0 22px;
+      color: var(--text);
+    }
+
+    h3 {
+      color: var(--lime);
+      margin: 0 0 12px;
+    }
+
+    p,
+    li {
+      color: var(--soft);
+      line-height: 1.45;
+    }
+
+    .kicker {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    /*
+    CHANGE HERE:
+    Cards are the content boxes.
+    */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-four {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .score {
+      font-size: 64px;
+      font-weight: bold;
+      color: var(--lime);
+      line-height: 1;
+    }
+
+    .score-small {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /*
+    CHANGE HERE:
+    This controls the chart bars.
+    */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 48px;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+
+    .bar-label {
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .bar-track {
+      height: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--lime));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-value {
+      color: var(--lime);
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .tip-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(207, 222, 58, 0.10);
+      border: 1px solid rgba(207, 222, 58, 0.28);
+      color: var(--soft);
+    }
+
+    .tip-box.show {
+      display: block;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 12px;
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    /*
+    CHANGE HERE:
+    You can rename the button text in the HTML section below.
+    */
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--purple);
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: var(--light-purple);
+    }
+
+    .filter-button {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--border);
+      color: var(--soft);
+    }
+
+    .filter-button.active {
+      background: var(--lime);
+      color: #111111;
+    }
+
+    .controls {
+      position: fixed;
+      right: 28px;
+      bottom: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .progress {
+      position: fixed;
+      left: 280px;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.10);
+      z-index: 30;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--purple), var(--lime));
+      transition: width 0.25s ease;
+    }
+
+    /*
+    CHANGE HERE:
+    This controls the popup style.
+    */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(720px, 92vw);
+      background: #15102d;
+      border: 1px solid rgba(177, 105, 255, 0.55);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .close-button {
+      float: right;
+      background: transparent;
+      font-size: 26px;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .footer {
+      position: absolute;
+      left: 68px;
+      bottom: 26px;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .slide {
+        height: auto;
+        min-height: 100vh;
+        padding: 34px 22px 90px;
+      }
+
+      .grid-two,
+      .grid-three,
+      .grid-four {
+        grid-template-columns: 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+
+      .progress {
+        left: 0;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      .footer {
+        left: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">P Talent Pool Journey</div>
+      <div class="sidebar-note">
+        Interactive HTML presentation. Use the menu, arrow keys, or Previous / Next buttons.
+      </div>
+
+      <!--
+      CHANGE HERE:
+      These are the left navigation labels.
+      Rename them if your slide names change.
+      -->
+      <button class="nav-button active" onclick="goToSlide(0)">01 Title</button>
+      <button class="nav-button" onclick="goToSlide(1)">02 Final Event Results</button>
+      <button class="nav-button" onclick="goToSlide(2)">03 Feedback Categories</button>
+      <button class="nav-button" onclick="goToSlide(3)">04 Whole Journey Results</button>
+      <button class="nav-button" onclick="goToSlide(4)">05 Key Lessons</button>
+      <button class="nav-button" onclick="goToSlide(5)">06 Future Improvements</button>
+      <button class="nav-button" onclick="goToSlide(6)">07 KISS Exercise</button>
+      <button class="nav-button" onclick="openSummary()">Open Executive Summary</button>
+    </aside>
+
+    <main class="main">
+      <!--
+      =====================================================
+      SLIDE 1: TITLE SLIDE
+      =====================================================
+      CHANGE HERE:
+      Replace the title and subtitle with your own presentation name.
+      -->
+      <section class="slide active">
+        <div class="kicker">Final Reflection</div>
+        <h1>P Talent Pool Journey</h1>
+        <p class="subtitle">
+          Interactive feedback results for the final event, whole journey, key lessons, and future improvements.
+        </p>
+
+        <div class="card" style="margin-top: 32px; max-width: 780px;">
+          <h3>What this website shows</h3>
+          <p>
+            This interactive version turns the presentation into a clickable browser-based experience with navigation,
+            charts, filters, and an executive summary popup.
+          </p>
+        </div>
+
+        <div class="footer">Restricted © Siemens Energy, 2025 | Siemens Energy is a trademark licensed by Siemens AG.</div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 2: FINAL EVENT RESULTS
+      =====================================================
+      CHANGE HERE:
+      Change scores, labels, chart labels, and chart numbers below.
+      -->
+      <section class="slide">
+        <div class="kicker">Final Event</div>
+        <h2>Feedback Results – Final Event</h2>
+        <p class="subtitle">Number of answers: 17</p>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3>Overall Event Score</h3>
+            <!-- CHANGE HERE: Replace 4.94 with your own event score. -->
+            <div class="score">4.94 <span class="score-small">/5</span></div>
+            <p>Rating scale: 1 to 5</p>
+          </div>
+
+          <div class="card">
+            <h3>Average Ratings – All Above 95%</h3>
+            <!-- CHANGE HERE: Replace these labels and score values. -->
+            <p><strong>01</strong> Overall experience of the Final Ceremony: <strong>4.94 /5</strong></p>
+            <p><strong>02</strong> Content and session relevance: <strong>4.76 /5</strong></p>
+            <p><strong>03</strong> Networking and engagement opportunities: <strong>4.76 /5</strong></p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>Most Valuable Elements of the Talent Pool Ceremony</h3>
+
+          <!--
+          CHANGE HERE:
+          Each chart bar has:
+          1. The label text
+          2. The onclick tooltip text
+          3. The width percentage
+          4. The number shown on the right
+          -->
+          <div class="bar-row" onclick="showTip('eventTip', 'Chain Reaction: 14 mentions')">
+            <div class="bar-label">Chain Reaction</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            <div class="bar-value">14</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Gallup: 13 mentions')">
+            <div class="bar-label">Gallup</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 93%;"></div></div>
+            <div class="bar-value">13</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'AI Masterclass: 13 mentions')">
+            <div class="bar-label">AI Masterclass</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 93%;"></div></div>
+            <div class="bar-value">13</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Networking evenings: 12 mentions')">
+            <div class="bar-label">Networking evenings</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 86%;"></div></div>
+            <div class="bar-value">12</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Graduation moment: 11 mentions')">
+            <div class="bar-label">Graduation moment</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 79%;"></div></div>
+            <div class="bar-value">11</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Project presentations: 8 mentions')">
+            <div class="bar-label">Project presentations</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 57%;"></div></div>
+            <div class="bar-value">8</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'KISS Reflection: 8 mentions')">
+            <div class="bar-label">KISS Reflection</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 57%;"></div></div>
+            <div class="bar-value">8</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Leader roundtable: 6 mentions')">
+            <div class="bar-label">Leader roundtable</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 43%;"></div></div>
+            <div class="bar-value">6</div>
+          </div>
+
+          <div class="bar-row" onclick="showTip('eventTip', 'Systems thinking: 4 mentions')">
+            <div class="bar-label">Systems thinking</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 29%;"></div></div>
+            <div class="bar-value">4</div>
+          </div>
+
+          <div class="tip-box" id="eventTip">Click a bar to see the exact value.</div>
+          <div class="note">Note: Multiple selections were allowed.</div>
+        </div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 3: FEEDBACK CATEGORIES
+      =====================================================
+      CHANGE HERE:
+      Change feedback categories, button labels, and feedback text.
+      -->
+      <section class="slide">
+        <div class="kicker">Final Event</div>
+        <h2>Specific Feedback & Suggestions</h2>
+
+        <div class="filter-bar">
+          <!-- CHANGE HERE: Rename filter buttons if needed. -->
+          <button class="filter-button active" onclick="filterCards('all', this)">All</button>
+          <button class="filter-button" onclick="filterCards('positive', this)">Positive</button>
+          <button class="filter-button" onclick="filterCards('logistics', this)">Logistics</button>
+          <button class="filter-button" onclick="filterCards('content', this)">Content</button>
+          <button class="filter-button" onclick="filterCards('leadership', this)">Leadership & Timing</button>
+        </div>
+
+        <div class="grid-two">
+          <!--
+          CHANGE HERE:
+          To add a new feedback card, copy one full card and change:
+          - data-category
+          - h3 title
+          - bullet points
+          -->
+          <div class="card feedback-card" data-category="positive">
+            <h3>No changes / positive feedback</h3>
+            <ul>
+              <li>All perfect.</li>
+              <li>Everything was well thought out; congrats to the team.</li>
+              <li>Awesome setup and ideas implemented.</li>
+              <li>Great pleasure and a lot of fun with all of you.</li>
+              <li>Nothing beyond what was already discussed.</li>
+            </ul>
+          </div>
+
+          <div class="card feedback-card" data-category="logistics">
+            <h3>Room set-up / event logistics</h3>
+            <ul>
+              <li>A little bit too much food.</li>
+              <li>Better drinks.</li>
+              <li>Room set-up and implemented ideas were appreciated.</li>
+            </ul>
+          </div>
+
+          <div class="card feedback-card" data-category="content">
+            <h3>Content & sessions</h3>
+            <ul>
+              <li>More AI prompt real-case scenarios.</li>
+              <li>Sessions were very good, especially Gallup.</li>
+              <li>Great input to bring back into teams.</li>
+              <li>Reduce the second AI conference presentation time or vary the format.</li>
+            </ul>
+          </div>
+
+          <div class="card feedback-card" data-category="leadership">
+            <h3>Leadership, discussion format & timing</h3>
+            <ul>
+              <li>Invite more senior leaders to the Fireside Chat in person.</li>
+              <li>Consider a panel discussion.</li>
+              <li>Do not let it collide with the SE P conference.</li>
+              <li>The last day was too short.</li>
+              <li>More time for final talks with colleagues.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 4: WHOLE JOURNEY RESULTS
+      =====================================================
+      CHANGE HERE:
+      Change journey scores, chart labels, and chart numbers.
+      -->
+      <section class="slide">
+        <div class="kicker">Whole Journey</div>
+        <h2>Feedback Results – Whole Journey</h2>
+        <p class="subtitle">Number of answers: 17</p>
+
+        <div class="grid-three">
+          <div class="card">
+            <h3>Applied Learning</h3>
+            <p>How often did you apply what you learned?</p>
+            <div class="score">3.88 <span class="score-small">/5</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Development</h3>
+            <p>Development compared to the beginning.</p>
+            <div class="score">4.29 <span class="score-small">/5</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Recommendation</h3>
+            <p>Likelihood to recommend the program to a colleague.</p>
+            <div class="score">4.82 <span class="score-small">/5</span></div>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 20px;">
+          <div class="card">
+            <h3>Most Valuable Journey Aspects</h3>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Collaboration with peers: 16 mentions')">
+              <div class="bar-label">Collaboration with peers</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+              <div class="bar-value">16</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Learning content: 14 mentions')">
+              <div class="bar-label">Learning content</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+              <div class="bar-value">14</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Exposure to new topics: 9 mentions')">
+              <div class="bar-label">Exposure to new topics</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 56%;"></div></div>
+              <div class="bar-value">9</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Exchange with leaders: 8 mentions')">
+              <div class="bar-label">Exchange with leaders</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 50%;"></div></div>
+              <div class="bar-value">8</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Other: 3 mentions')">
+              <div class="bar-label">Other</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 19%;"></div></div>
+              <div class="bar-value">3</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('journeyTip', 'Real challenges: 2 mentions')">
+              <div class="bar-label">Real challenges</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 13%;"></div></div>
+              <div class="bar-value">2</div>
+            </div>
+
+            <div class="tip-box" id="journeyTip">Click a bar to see the exact value.</div>
+            <div class="note">Note: Multiple selections were allowed.</div>
+          </div>
+
+          <div class="card">
+            <h3>How Participants Want to Stay Connected</h3>
+
+            <div class="bar-row" onclick="showTip('connectTip', 'Alumni events: 14 responses')">
+              <div class="bar-label">Alumni events</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+              <div class="bar-value">14</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('connectTip', 'As a mentor for future participants: 13 responses')">
+              <div class="bar-label">As a mentor for future participants</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 93%;"></div></div>
+              <div class="bar-value">13</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('connectTip', 'Sharing knowledge / giving a session: 9 responses')">
+              <div class="bar-label">Sharing knowledge / giving a session</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 64%;"></div></div>
+              <div class="bar-value">9</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('connectTip', 'Sponsoring projects: 5 responses')">
+              <div class="bar-label">Sponsoring projects</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 36%;"></div></div>
+              <div class="bar-value">5</div>
+            </div>
+
+            <div class="bar-row" onclick="showTip('connectTip', 'Other: 0 responses')">
+              <div class="bar-label">Other</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 1%;"></div></div>
+              <div class="bar-value">0</div>
+            </div>
+
+            <div class="tip-box" id="connectTip">Click a bar to see the exact value.</div>
+            <div class="note">Note: Multiple selections were allowed.</div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 5: KEY LESSONS
+      =====================================================
+      CHANGE HERE:
+      Replace these lesson themes and bullet points with your own.
+      -->
+      <section class="slide">
+        <div class="kicker">Whole Journey</div>
+        <h2>Most Important Lessons to Carry Forward</h2>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3>AI & Learning</h3>
+            <ul>
+              <li>Need to focus on AI.</li>
+              <li>Being before the wave.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Networking & Connections</h3>
+            <ul>
+              <li>Continuous networking.</li>
+              <li>Networking goes a long way.</li>
+              <li>Power of the network and having the right mentor.</li>
+              <li>Connections.</li>
+              <li>Broad network of people.</li>
+              <li>Continue learning, maintain & grow my network.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Gallup & Exchange</h3>
+            <ul>
+              <li>Gallup, positive psychology, focusing on strengths.</li>
+              <li>Gallup mentioned 5 times.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>7 Habits & Leadership</h3>
+            <ul>
+              <li>Leadership Essential.</li>
+              <li>The 7 Habits changed paradigms and mindset.</li>
+              <li>7 Habits mentioned 4 times.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 6: FUTURE IMPROVEMENTS
+      =====================================================
+      CHANGE HERE:
+      Replace the improvement categories and bullet points.
+      -->
+      <section class="slide">
+        <div class="kicker">Future Editions</div>
+        <h2>Suggested Improvements</h2>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <h3>Positive Base</h3>
+          <p>Keep going. Keep up the great work.</p>
+        </div>
+
+        <div class="grid-three">
+          <div class="card">
+            <h3>Collaboration & Leadership</h3>
+            <ul>
+              <li>More cross collaboration between talent pools.</li>
+              <li>More senior management in the events.</li>
+              <li>Cross-functional SMART projects.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Structure & Workload</h3>
+            <ul>
+              <li>A little less training/project content and more workload transparency at the beginning.</li>
+              <li>Better structure of the projects.</li>
+              <li>Less than 2 years; follow-up or more structure on online trainings.</li>
+              <li>Duration.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Modules & Training Format</h3>
+            <ul>
+              <li>Split longer programs into smaller modules conducted online before in-person meetings.</li>
+              <li>Different training levels.</li>
+              <li>Simulation across the time span to foster connections over time.</li>
+              <li>Keep hybrid/global/across orgs.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--
+      =====================================================
+      SLIDE 7: KISS EXERCISE
+      =====================================================
+      CHANGE HERE:
+      Replace KEEP, IMPROVE, START, STOP content.
+      -->
+      <section class="slide">
+        <div class="kicker">KISS Exercise</div>
+        <h2>KISS Exercise: Talent Pool Journey</h2>
+
+        <div class="grid-four">
+          <div class="card">
+            <h3 style="color: var(--cyan);">KEEP</h3>
+            <p>Continue the practices that energize the journey.</p>
+            <ul>
+              <li>In-person meetings & events; 7 Habits training; Gallup.</li>
+              <li>Projects.</li>
+              <li>Facilitation team.</li>
+              <li>Collaborative approach within Talents.</li>
+              <li>Diverse, multi-function, cross-org selection process.</li>
+              <li>“Grab-a-Donut” meetings.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color: #caf9ff;">IMPROVE</h3>
+            <p>Make strong elements easier to scale and connect.</p>
+            <ul>
+              <li>Invite Andreas more often.</li>
+              <li>Connect others more strongly with leadership.</li>
+              <li>Align the training plan with other training initiatives.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--light-purple);">START</h3>
+            <p>Add missing experiences and visibility.</p>
+            <ul>
+              <li>More transparency on talent selection & timeline towards P community.</li>
+              <li>Job rotation & job shadowing, including other functions.</li>
+              <li>Long-term simulation game.</li>
+              <li>Connections to other functions and talent pools.</li>
+              <li>Greater senior-leadership visibility.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--yellow);">STOP</h3>
+            <p>Remove friction and unclear ownership.</p>
+            <ul>
+              <li>Projects without clear alignment or framework.</li>
+              <li>Parallel streams from global HR.</li>
+              <li>Unclear messaging between HR and management.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!--
+  =====================================================
+  NAVIGATION BUTTONS
+  =====================================================
+  CHANGE HERE:
+  Rename Previous / Next if you want different button labels.
+  -->
+  <div class="controls">
+    <button onclick="previousSlide()">Previous</button>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+
+  <!--
+  =====================================================
+  EXECUTIVE SUMMARY POPUP
+  =====================================================
+  CHANGE HERE:
+  Replace these bullet points with your own executive summary.
+  -->
+  <div class="modal" id="summaryModal">
+    <div class="modal-box">
+      <button class="close-button" onclick="closeSummary()">×</button>
+      <div class="kicker">Executive Summary</div>
+      <h2>Key Takeaways</h2>
+      <ul>
+        <li>Final Event feedback is very strong, with an overall experience score of 4.94 /5.</li>
+        <li>Chain Reaction, Gallup, and AI Masterclass were among the most valuable event elements.</li>
+        <li>The Whole Journey recommendation score is high at 4.82 /5.</li>
+        <li>Collaboration with peers and learning content were the strongest journey aspects.</li>
+        <li>Future improvements focus on structure, workload transparency, leadership visibility, and cross-collaboration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /*
+    =====================================================
+    INTERACTION SECTION
+    =====================================================
+    This part controls navigation, filters, chart clicks, and the popup.
+    You usually do not need to edit this manually.
+
+    If you want new interactions, ask Copilot something like:
+    - Add auto-play between slides.
+    - Add a search function.
+    - Add an animated counter to the score cards.
+    */
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const navButtons = document.querySelectorAll('.nav-button');
+    const progressFill = document.getElementById('progressFill');
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      navButtons.forEach(button => button.classList.remove('active'));
+
+      slides[index].classList.add('active');
+
+      if (navButtons[index]) {
+        navButtons[index].classList.add('active');
+      }
+
+      const progress = ((index + 1) / slides.length) * 100;
+      progressFill.style.width = progress + '%';
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      showSlide(currentSlide);
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function previousSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function showTip(tipId, text) {
+      const tipBox = document.getElementById(tipId);
+      tipBox.textContent = text;
+      tipBox.classList.add('show');
+    }
+
+    function filterCards(category, clickedButton) {
+      const cards = document.querySelectorAll('.feedback-card');
+      const buttons = document.querySelectorAll('.filter-button');
+
+      buttons.forEach(button => button.classList.remove('active'));
+      clickedButton.classList.add('active');
+
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+
+        if (category === 'all' || cardCategory === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function openSummary() {
+      document.getElementById('summaryModal').classList.add('show');
+    }
+
+    function closeSummary() {
+      document.getElementById('summaryModal').classList.remove('show');
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowRight') {
+        nextSlide();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        previousSlide();
+      }
+
+      if (event.key === 'Escape') {
+        closeSummary();
+      }
+    });
+
+    showSlide(currentSlide);
+  </script>
+</body>
+</html>
